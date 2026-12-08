@@ -27,38 +27,18 @@ new Swiper('.card-wrapper', {
 
 
 const deskNav = document.getElementById("desk-nav");
-
 const hamburgerNav = document.getElementById("hamburger-nav");
-const menuTitle = document.querySelector(".menu-title");
 
-const sections = document.querySelectorAll("section");
+function updateNav() {
+    const scrolled = window.scrollY > 10;
+    deskNav.classList.toggle("scrolled", scrolled);
+    hamburgerNav.classList.toggle("scrolled", scrolled);
+}
 
-const heroHeight = document.querySelector('#hero').offsetHeight;
-
-
-const sectionTitles = {
-  home: "",
-  projects: "PROJECTS",
-  techstack: "TECH STACK"
-};
-
-window.addEventListener("scroll", () => {
-    if (!deskNav || !projects) return;
-
-    if (window.innerWidth > 768) {
-        const projectsTop =
-            projects.getBoundingClientRect().top;
-
-        deskNav.style.top =
-            projectsTop <= 100 ? "0" : "-100px";
-    }
-});
-
+updateNav();
+window.addEventListener("scroll", updateNav, { passive: true });
 
 function toggleMenu() {
-    const icon = document.querySelector('.hamburger-icon');
-    const menu = document.querySelector('.menu-links');
-
-    icon.classList.toggle('open');  
-    menu.classList.toggle('open');
+    document.querySelector('.hamburger-icon').classList.toggle('open');
+    document.querySelector('.menu-links').classList.toggle('open');
 }

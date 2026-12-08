@@ -39,8 +39,7 @@
     align-items: center;
     overflow: hidden;
     cursor: pointer;
-    color: white;
-    background: transparent;
+    background: var(--bright-amber);
     border: 1px solid var(--nav-font-border-color);
 }
 .cv-button:hover{
