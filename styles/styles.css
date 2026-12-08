@@ -50,11 +50,11 @@ nav {
     align-items: center;
     background-color: black;
     position: fixed;
-    top: 0;                      /* was -100px */
+    top: 0;
     left: 50%;
     transform: translateX(-50%);
     z-index: 1000;
-    border: 1px solid transparent;   /* invisible border, so the size doesn't jump */
+    border: 1px solid transparent;
     margin-top: 20px;
     border-radius: 50px;
     transition: border-color 0.3s ease;
@@ -110,7 +110,7 @@ section {
 .hamburger-menu {
     position: relative;
     display: inline-block;
-     font-family: var(--nav-font);
+    font-family: var(--nav-font);
 }
 
 .hamburger-icon {
@@ -124,19 +124,54 @@ section {
 
 .hamburger-icon span {
     width: 100%;
-    height: 2px;
-    background-color: ghostwhite;     /* was an undefined variable */
     transition: all 0.3s ease-in-out;
 }
 
-.hamburger-icon.open span:first-child {
-    transform: translateY(11px) rotate(45deg);
+/* top bun with sesame seeds */
+.hamburger-icon span:nth-child(1) {
+    height: 7px;
+    background-color: #E8A44A;
+    background-image:
+        radial-gradient(ellipse 2px 1px at 6px 2px,  #FFF3D6 90%, transparent 100%),
+        radial-gradient(ellipse 2px 1px at 13px 3px, #FFF3D6 90%, transparent 100%),
+        radial-gradient(ellipse 2px 1px at 20px 2px, #FFF3D6 90%, transparent 100%),
+        radial-gradient(ellipse 2px 1px at 25px 4px, #FFF3D6 90%, transparent 100%);
+    background-repeat: no-repeat;
+    border-radius: 14px 14px 3px 3px;
+}
+
+/* patty */
+.hamburger-icon span:nth-child(2) {
+    height: 6px;
+    background-color: #5C3317;
+    border-radius: 3px;
+}
+
+/* bottom bun */
+.hamburger-icon span:nth-child(3) {
+    height: 5px;
+    background-color: #E8A44A;
+    border-radius: 3px 3px 10px 10px;
+}
+
+/* open state: buns slide together into two crossed fries, patty fades */
+.hamburger-icon.open span:nth-child(1),
+.hamburger-icon.open span:nth-child(3) {
+    height: 5px;
+    background-color: #FFC914;
+    background-image: none;
+    border-radius: 3px;
+    box-shadow: inset 0 -1px 0 rgba(180, 120, 0, 0.5);
+}
+
+.hamburger-icon.open span:nth-child(1) {
+    transform: translateY(9.5px) rotate(45deg);
 }
 .hamburger-icon.open span:nth-child(2) {
     opacity: 0;
 }
-.hamburger-icon.open span:last-child {
-    transform: translateY(-11px) rotate(-45deg);
+.hamburger-icon.open span:nth-child(3) {
+    transform: translateY(-9.5px) rotate(-45deg);
 }
 
 .menu-links {
@@ -176,20 +211,23 @@ section {
 #################### */
 @media (max-width: 768px) {
     #desk-nav { display: none; }
+
     section:first-of-type { padding-top: 90px !important; }
 
     #hamburger-nav {
         display: flex;
         left: auto;
         right: 16px;
-        transform: none;      /* removes the centering */
+        transform: none;
         padding: 12px 20px;
     }
-#hamburger-nav,
-#hamburger-nav.scrolled {
-    background: transparent;
-    border: none;
-}
+
+    #hamburger-nav,
+    #hamburger-nav.scrolled {
+        background: transparent;
+        border: none;
+    }
+
     .menu-links {
         left: auto;
         right: 0;
